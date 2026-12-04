@@ -766,7 +766,6 @@ def fetch_open_meteo_forecast(
         "wind_speed_unit": "ms",  # default is km/h; match Yr/OWM's m/s
         "timezone": "UTC",  # so hourly.time strings can be parsed as naive UTC
         "forecast_days": OPEN_METEO_FORECAST_DAYS,
-        "models": "cma_grapes_global",
     }
     resp = session.get(OPEN_METEO_API_URL, params=params, timeout=TIMEOUT_SECONDS)
     if resp.status_code != 200:

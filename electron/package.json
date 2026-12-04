@@ -55,6 +55,7 @@
       "artifactName": "${name}-${version}-setup.${ext}"
     },
     "nsis": {
+      "installerIcon": "build/icon.ico",
       "oneClick": false,
       "allowToChangeInstallationDirectory": true,
       "include": "build/installer.nsh",

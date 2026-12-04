@@ -6,6 +6,9 @@ const path = require('path');
 const http = require('http');
 const { spawn } = require('child_process');
 
+const IS_WINDOWS = process.platform === 'win32';
+const APP_ICON_PATH = path.join(__dirname, 'build', IS_WINDOWS ? 'icon.ico' : 'icon.png');
+
 const DASHBOARD_HOST = '127.0.0.1';
 // Deliberately NOT 8080 -- the existing systemd deployment's
 // saignes-dashboard.service already binds 0.0.0.0:8080 there, which also
@@ -27,7 +30,7 @@ const PROJECT_DIR = path.join(RESOURCES_DIR, 'app');
 // Linux staging creates a conventional venv; Windows staging uses the
 // official embeddable Python distribution so an installed app does not
 // depend on Python (or this build machine's Python) being present.
-const VENV_PYTHON = process.platform === 'win32'
+const VENV_PYTHON = IS_WINDOWS
   ? path.join(RESOURCES_DIR, 'venv', 'python.exe')
   : path.join(RESOURCES_DIR, 'venv', 'bin', 'python3');
 
@@ -111,7 +114,7 @@ function createWindow(startupError) {
   mainWindow = new BrowserWindow({
     width: 1400,
     height: 900,
-    icon: path.join(__dirname, 'build', 'icon.png'),
+    icon: APP_ICON_PATH,
     kiosk,
     webPreferences: { contextIsolation: true, preload: path.join(__dirname, 'preload.js') },
   });
@@ -165,8 +168,10 @@ function quitApp() {
 }
 
 function createTray() {
-  const icon = nativeImage.createFromPath(path.join(__dirname, 'build', 'icon.png'));
-  tray = new Tray(icon.resize({ width: 32, height: 32 }));
+  const icon = IS_WINDOWS
+    ? APP_ICON_PATH
+    : nativeImage.createFromPath(APP_ICON_PATH).resize({ width: 32, height: 32 });
+  tray = new Tray(icon);
   tray.setToolTip('Capo di Santa Dionisia');
   tray.setContextMenu(Menu.buildFromTemplate([
     {
