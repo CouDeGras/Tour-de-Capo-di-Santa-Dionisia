@@ -701,7 +701,7 @@ function drawSunPath(canvasId, solar, projection, view, windMps, windDirDeg) {
 
   const ctx = canvas.getContext('2d');
   ctx.scale(dpr, dpr);
-  const { fg, bg, hist } = getColors();
+  const { fg, bg, hist } = getColors(canvas);
   ctx.fillStyle = bg;
   ctx.fillRect(0, 0, size, size);
 
@@ -946,6 +946,12 @@ async function refresh() {
 // Registered so the shared header's refresh button (app.js) can trigger a
 // re-render of whichever page is actually loaded.
 window.dashboardRefresh = refresh;
+window.addEventListener('dashboardthemechange', () => {
+  if (lastSunPathRender) drawSunPath(...lastSunPathRender);
+  if (solarStatus) {
+    void applyTrinityMode(solarStatus.comparison?.rows, solarStatus.trinity_mode !== 'off');
+  }
+});
 
 // Defer first paint until layout is settled
 requestAnimationFrame(() => { refresh(); });

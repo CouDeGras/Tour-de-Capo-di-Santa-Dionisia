@@ -24,10 +24,11 @@ def _no_store(response):
 
 
 def _render_page(request, template_name, active_page):
-    lang = services.current_lang()
+    site_cfg = services.api_config_get()
+    lang = site_cfg["lang"]
+    theme = site_cfg["theme"]
     strings = STRINGS[lang]
     i18n_json = json.dumps(strings, ensure_ascii=False).replace("</", "<\\/")
-    site_cfg = services.api_config_get()
     trinity_on = site_cfg.get("trinity_mode") == "on"
     response = render(
         request,
@@ -35,6 +36,9 @@ def _render_page(request, template_name, active_page):
         {
             "lang": lang,
             "html_lang": "wuu-Hans" if lang == "zhs" else lang,
+            "theme": theme,
+            "theme_labels": services.THEMES,
+            "theme_name": services.THEMES[theme],
             "t": strings,
             "i18n_json": i18n_json,
             "active_page": active_page,

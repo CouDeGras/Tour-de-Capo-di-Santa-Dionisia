@@ -32,7 +32,15 @@
 }
 
 
-:root { --b: #fff; --w: #000; --irrig: #b5caa0; --hist: #888; }
+:root {
+  --b: #fff;
+  --w: #000;
+  --irrig: #b5caa0;
+  --hist: #888;
+  --surface: var(--w);
+  --dialog-surface: var(--w);
+  --solar-highlight: rgba(255, 255, 255, 0.16);
+}
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -68,7 +76,11 @@ header {
 }
 
 .hdr-left { display: flex; align-items: center; gap: 0.9rem; min-width: 0; max-width: 100%; }
-.header-emblem-bold { width: 2.3rem; height: 2.3rem; display: block; flex-shrink: 0; }
+.header-emblem-bold {
+  width: 2.3rem; height: 2.3rem; display: block; flex-shrink: 0;
+  background: var(--b);
+  mask: url('/static/ermine-white-bold.svg') center / contain no-repeat;
+}
 #subtitle    { font-size: 0.84rem; font-weight: 100; letter-spacing: normal; font-family: 'Space Grotesk', sans-serif; }
 #subtitle { min-width: 0; line-height: 1.4; }
 .brand-line { display: block; font-weight: 700; }
@@ -112,7 +124,7 @@ header {
 
 .refresh-panel {
   width: 100%; max-width: 18rem;
-  background: var(--w); border: 1px solid var(--b);
+  background: var(--dialog-surface); border: 1px solid var(--b);
   padding: 1.8rem 1.5rem;
   display: flex; flex-direction: column; align-items: center; gap: 1.1rem;
   text-align: center;
@@ -122,7 +134,7 @@ header {
 }
 .config-panel {
   width: 100%; max-width: 26rem;
-  background: var(--w); border: 1px solid var(--b);
+  background: var(--dialog-surface); border: 1px solid var(--b);
   padding: 1.5rem;
 }
 .config-panel-header {
@@ -150,7 +162,11 @@ header {
 
 
 .config-icon-row { display: flex; align-items: center; }
-.config-icon-row > * + * { margin-left: 0.9rem; padding-left: 0.9rem; border-left: 1px solid var(--b); }
+.config-icon-row > * + * {
+  margin-left: clamp(0.25rem, 2vw, 0.9rem);
+  padding-left: clamp(0.25rem, 2vw, 0.9rem);
+  border-left: 1px solid var(--b);
+}
 
 
 
@@ -196,6 +212,7 @@ header {
 
 
 .icon-cycle-btn svg { display: none; }
+#cfg-theme-btn svg { display: block; font-size: 30px; flex: none; }
 .icon-cycle-btn[data-value="linear"] .icon-value-linear,
 .icon-cycle-btn[data-value="orthographic"] .icon-value-orthographic,
 .icon-cycle-btn[data-value="down"] .icon-value-down,
@@ -227,7 +244,7 @@ main { padding: 1.2rem 1.8rem; display: flex; flex-direction: column; gap: 0.9re
 .g-4   { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 
 
-.card { background: var(--w); border: 1px solid var(--b); padding: 1.2rem 1.5rem; min-width: 0; }
+.card { background: var(--surface); border: 1px solid var(--b); padding: 1.2rem 1.5rem; min-width: 0; }
 
 .card-inv  { background: var(--b); color: var(--w); border-color: var(--b); }
 
@@ -351,9 +368,9 @@ canvas { display: block; image-rendering: pixelated; }
   pointer-events: none;
   min-width: 5.5rem;
   padding: 0.42rem 0.58rem;
-  background: #000;
-  color: #fff;
-  border: 1px solid #fff;
+  background: var(--dialog-surface);
+  color: var(--b);
+  border: 1px solid var(--b);
   font-family: 'Space Mono', monospace;
   font-size: 0.74rem;
   font-weight: 500;
@@ -379,7 +396,7 @@ html[lang='zh-Hant'] .solar-polar-readout { font-family: 'Space Mono', 'Noto San
 html[lang='ja'] .solar-polar-readout { font-family: 'Space Mono', 'Noto Sans JP', monospace; }
 .solar-twilight-backbone { display: block; width: 100%; max-width: 16rem; height: auto; color: var(--b); }
 .solar-stages { min-width: 0; }
-.solar-clock-label, .solar-clock-value { fill: currentColor; font-family: 'Space Mono', monospace; paint-order: stroke; stroke: var(--w); stroke-width: 3px; stroke-linejoin: round; }
+.solar-clock-label, .solar-clock-value { fill: currentColor; font-family: 'Space Mono', monospace; paint-order: stroke; stroke: var(--surface); stroke-width: 3px; stroke-linejoin: round; }
 .solar-clock-label { font-size: 14px; }
 .solar-clock-value { font-size: 17px; }
 .solar-clock-leader { fill: none; stroke: currentColor; stroke-width: 1px; vector-effect: non-scaling-stroke; }
@@ -395,9 +412,9 @@ html[lang='ja'] .solar-clock-label { font-family: 'Space Mono', 'Noto Sans JP', 
 
 
 .solar-stages { position: relative; display: grid; grid-template-columns: max-content max-content minmax(0, 1fr); gap: 0 0.8rem; margin-top: 0.55rem; }
-.solar-stage-row > time, .solar-event-label { position: relative; z-index: 1; align-self: start; width: fit-content; padding: 0.1rem 0.25rem; background: var(--w); }
+.solar-stage-row > time, .solar-event-label { position: relative; z-index: 1; align-self: start; width: fit-content; padding: 0.1rem 0.25rem; background: var(--surface); }
 .solar-stage-row > .solar-offset { grid-row: 1 / span 2; }
-.solar-offset > span:first-child { position: relative; z-index: 1; background: var(--w); }
+.solar-offset > span:first-child { position: relative; z-index: 1; background: var(--surface); }
 .solar-phase-name { position: relative; z-index: 1; grid-column: 2 / -1; text-align: left; padding: 0.4rem 0.2rem 0.5rem; font-size: 0.65rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
 .solar-stage-initial { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; border-top: 1px solid var(--b); outline: none; }
 .solar-stage-initial .solar-phase-name { padding-top: 0.5rem; }
@@ -408,7 +425,7 @@ html[lang='ja'] .solar-clock-label { font-family: 'Space Mono', 'Noto Sans JP', 
 
 .solar-timeline-rail::before { top: 0; height: var(--solar-elapsed); background: repeating-linear-gradient(to bottom, var(--b) 0 5px, transparent 5px 7px); }
 .solar-timeline-rail::after { top: var(--solar-elapsed); bottom: 0; background: var(--b); }
-.solar-timeline-marker { position: absolute; z-index: 3; top: var(--solar-elapsed); left: var(--solar-rail-x); transform: translate(-50%, -50%); width: 16px; height: 16px; border-radius: 50%; background: var(--w); color: var(--b); font-family: 'Segoe UI Symbol', sans-serif; font-size: 16px; font-weight: 400; line-height: 16px; text-align: center; pointer-events: none; }
+.solar-timeline-marker { position: absolute; z-index: 3; top: var(--solar-elapsed); left: var(--solar-rail-x); transform: translate(-50%, -50%); width: 16px; height: 16px; border-radius: 50%; background: var(--surface); color: var(--b); font-family: 'Segoe UI Symbol', sans-serif; font-size: 16px; font-weight: 400; line-height: 16px; text-align: center; pointer-events: none; }
 .solar-stages { padding-bottom: 0; border-bottom: 1px solid var(--b); }
 
 html[lang='zh-Hant'] .solar-stages .solar-offset { font-family: 'Space Mono', 'Noto Sans TC', monospace; }
@@ -417,8 +434,8 @@ html[lang='ja'] .solar-stages .solar-offset { font-family: 'Space Mono', 'Noto S
 .solar-stages span { overflow-wrap: anywhere; }
 .solar-stage-row { position: relative; grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; outline: none; }
 .solar-stage-row::before { content: ''; position: absolute; left: 0; right: 0; top: 0.65rem; height: 1px; background: var(--b); pointer-events: none; }
-.solar-stage-initial[data-current='true'] { background: rgba(255,255,255,0.16); }
-.solar-stage-row[data-current='true']::after { content: ''; position: absolute; top: 0.65rem; bottom: -0.65rem; left: 0; right: 0; background: rgba(255,255,255,0.16); pointer-events: none; }
+.solar-stage-initial[data-current='true'] { background: var(--solar-highlight); }
+.solar-stage-row[data-current='true']::after { content: ''; position: absolute; top: 0.65rem; bottom: -0.65rem; left: 0; right: 0; background: var(--solar-highlight); pointer-events: none; }
 .solar-stage-row:last-of-type[data-current='true']::after { bottom: 0; }
 
 
@@ -478,6 +495,17 @@ tr:last-child td { border-bottom: none; }
   .metric-card-lg .metric-value, .reading-countdown, .loc-name { font-size: 2rem; }
 }
 
+@media (max-width: 360px) {
+  .config-panel { padding: 1rem; }
+  .config-icon-row { justify-content: space-between; }
+  .config-icon-row > * + * { margin-left: 0.25rem; padding-left: 0.25rem; }
+  .config-icon-row .icon-btn > svg {
+    width: clamp(22px, 8vw, 28px);
+    height: clamp(22px, 8vw, 28px);
+    flex-shrink: 0;
+  }
+}
+
 html[data-ui-locale='zhs'] body, html[data-ui-locale='zhs'] #subtitle {
   font-family: 'Space Grotesk', 'Noto Sans SC', sans-serif;
 }
@@ -486,3 +514,81 @@ html[data-ui-locale='zhs'] .solar-clock-label,
 html[data-ui-locale='zhs'] .solar-stages .solar-offset {
   font-family: 'Space Mono', 'Microsoft YaHei', 'Noto Sans TC', monospace;
 }
+
+/* Fleury-Sainte-Sibylle's pastel surfaces and outlined night cards. */
+html[data-theme='fleury-jour'] {
+  --b: #5b4a42;
+  --w: #fdf8f1;
+  --hist: #735c56;
+  --fleury-panel: #e3d7f2;
+  --fleury-outline: none;
+  --fleury-field: rgba(255, 255, 255, 0.5);
+  --fleury-field-edge: rgba(91, 74, 66, 0.28);
+  --fleury-hover: rgba(91, 74, 66, 0.08);
+  --solar-highlight: rgba(91, 74, 66, 0.16);
+  color-scheme: light;
+}
+
+html[data-theme='fleury-nuit'] {
+  --b: #f2f2f2;
+  --w: #000;
+  --hist: #aaa;
+  --fleury-panel: #2a2a2a;
+  --fleury-outline: inset 0 0 0 1.5px var(--b);
+  --fleury-field: rgba(0, 0, 0, 0.35);
+  --fleury-field-edge: rgba(255, 255, 255, 0.28);
+  --fleury-hover: rgba(255, 255, 255, 0.08);
+  --dialog-surface: var(--fleury-panel);
+  color-scheme: dark;
+}
+
+html[data-theme='fleury-jour'] header { --surface: #d4ddb0; }
+html[data-theme='fleury-jour'] .solar-card { --surface: #f8edb4; }
+html[data-theme='fleury-jour'] .time-card { --surface: #c6ebdd; }
+html[data-theme='fleury-jour'] .location-card { --surface: #c5cc9a; }
+html[data-theme='fleury-jour'] .weather-banner { --surface: #d8c8ec; }
+html[data-theme='fleury-jour'] .temperature-card { --surface: #f7b9a8; }
+html[data-theme='fleury-jour'] .humidity-card { --surface: #b8e6ea; }
+html[data-theme='fleury-jour'] .wind-card { --surface: #c6ebdd; }
+html[data-theme='fleury-jour'] .pressure-card { --surface: #f6c6d4; }
+
+html[data-theme^='fleury-'] {
+  --fleury-gutter: clamp(0.55rem, 2vw, 1.4rem);
+
+  body { font-size: 15px; }
+  ::selection { background: var(--b); color: var(--w); }
+  :focus-visible { outline: 2px solid var(--b); outline-offset: 2px; }
+
+  header {
+    width: calc(100% - 2 * var(--fleury-gutter));
+    max-width: calc(1320px - 2 * var(--fleury-gutter));
+    margin: var(--fleury-gutter) auto 0;
+    border: 0;
+    border-radius: 30px;
+    background: var(--surface);
+    box-shadow: var(--fleury-outline);
+  }
+  main { padding: 0.5rem var(--fleury-gutter) 1.25rem; }
+  .layout, .col-left, .col-right, .grid { gap: 0.5rem; }
+  .card, .config-panel, .refresh-panel {
+    border: 0;
+    border-radius: 30px;
+    box-shadow: var(--fleury-outline);
+  }
+  .card-label, .chart-section-title { font-size: 0.98rem; font-weight: 600; }
+  .loc-name, .reading-countdown, .metric-card-lg .metric-value {
+    font-weight: 600; letter-spacing: -0.045em;
+  }
+  .btn { border-radius: 999px; }
+  .btn-outline { background: transparent; }
+  .btn-outline:hover { background: var(--fleury-hover); color: var(--b); }
+  .config-field .station-code-slot {
+    border: 1.5px solid var(--fleury-field-edge);
+    border-radius: 999px;
+    background: var(--fleury-field);
+  }
+  .chart-hover-readout { border-radius: 0.65rem; }
+}
+
+html[data-theme='fleury-jour'] .col-charts,
+html[data-theme='fleury-nuit'] :is(header, .card) { --surface: var(--fleury-panel); }

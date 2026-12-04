@@ -31,7 +31,7 @@ DATA_DIR = settings.DATA_DIR / "data"
 WEATHER_CACHE = DATA_DIR / "weather_cache.json"
 WEATHER_DESCRIPTORS = DATA_DIR / "weather_descriptors.json"
 SITE_CONFIG = DATA_DIR / "site_config.json"
-SITE_CONFIG_FIELDS = ("station", "lang", "sun_projection", "sun_view", "trinity_mode")
+SITE_CONFIG_FIELDS = ("station", "lang", "theme", "sun_projection", "sun_view", "trinity_mode")
 WEATHER_SCRIPT = BASE_DIR / "weather.py"
 REFRESH_TIMEOUT_SECONDS = 90
 
@@ -77,19 +77,12 @@ DEFAULT_SUN_VIEW = "down"
 TRINITY_MODES = ("on", "off")
 DEFAULT_TRINITY_MODE = "on"
 
-
-def current_lang() -> str:
-    """The site-wide UI language: whatever was last saved via the config
-    panel, else DEFAULT_LANG. Always one of LANGS -- an unset or corrupted
-    site_config.json falls back rather than crashing the page render."""
-    if SITE_CONFIG.exists():
-        try:
-            lang = json.loads(SITE_CONFIG.read_text(encoding="utf-8")).get("lang")
-            if lang in LANGS:
-                return lang
-        except Exception:
-            pass
-    return DEFAULT_LANG
+THEMES = {
+    "dionisia": "Dionisia",
+    "fleury-jour": "Fleury-Jour",
+    "fleury-nuit": "Fleury-Nuit",
+}
+DEFAULT_THEME = "dionisia"
 
 
 def _historic_rows(tz_name: str, station: str) -> list:
@@ -266,6 +259,7 @@ def api_config_get() -> dict:
     cfg["station"] = station if ICAO_RE.match(station) else DEFAULT_STATION
     for key, values, default in (
         ("lang", LANGS, DEFAULT_LANG),
+        ("theme", tuple(THEMES), DEFAULT_THEME),
         ("sun_projection", SUN_PROJECTIONS, DEFAULT_SUN_PROJECTION),
         ("sun_view", SUN_VIEWS, DEFAULT_SUN_VIEW),
         ("trinity_mode", TRINITY_MODES, DEFAULT_TRINITY_MODE),
@@ -290,6 +284,11 @@ def api_config_save(payload: dict) -> dict:
     if lang and lang not in LANGS:
         raise ValueError(f"'lang' must be one of {', '.join(LANGS)}.")
     cfg["lang"] = lang or DEFAULT_LANG
+
+    theme = str(payload.get("theme") or "").strip()
+    if theme and theme not in THEMES:
+        raise ValueError(f"'theme' must be one of {', '.join(THEMES)}.")
+    cfg["theme"] = theme or DEFAULT_THEME
 
     sun_projection = str(payload.get("sun_projection") or "").strip()
     if sun_projection and sun_projection not in SUN_PROJECTIONS:

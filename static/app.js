@@ -83,6 +83,7 @@ window.addEventListener('DOMContentLoaded', () => {
   const fields = {
     station: document.getElementById('cfg-station'),
     lang: document.getElementById('cfg-lang'),
+    theme: document.getElementById('cfg-theme'),
     sun_projection: document.getElementById('cfg-sun-projection'),
     sun_view: document.getElementById('cfg-sun-view'),
     trinity_mode: document.getElementById('cfg-trinity-mode'),
@@ -186,16 +187,17 @@ window.addEventListener('DOMContentLoaded', () => {
     syncTrinityBtn();
   });
   overlay.querySelector('.config-icon-row')?.addEventListener('click', (e) => {
-    e.target.closest('button')?.blur();
+    const button = e.target.closest('button');
+    if (button?.id !== 'cfg-theme-btn') button?.blur();
   });
 
   const close = () => overlay.classList.add('hidden');
   let openedStation = '';
 
   const open = async () => {
-    overlay.classList.remove('hidden');
     try {
       const res = await fetch('/api/config');
+      if (!res.ok) throw new Error(await res.text());
       const cfg = await res.json();
       for (const key of Object.keys(fields)) {
         fields[key].value = cfg[key] || '';
@@ -205,6 +207,7 @@ window.addEventListener('DOMContentLoaded', () => {
       for (const btn of cycleBtns) syncCycleBtn(btn);
       syncTrinityBtn();
       openedStation = (cfg.station || '').trim().toUpperCase();
+      overlay.classList.remove('hidden');
     } catch (err) {
       console.error('Error loading config:', err);
     }
@@ -239,6 +242,12 @@ window.addEventListener('DOMContentLoaded', () => {
       ) {
         window.location.reload();
         return;
+      }
+      const saved = await res.json();
+      const root = document.documentElement;
+      if (root.dataset.theme !== saved.theme) {
+        root.dataset.theme = saved.theme;
+        window.dispatchEvent(new Event('dashboardthemechange'));
       }
       const stationChanged = fields.station ? fields.station.value.trim().toUpperCase() !== openedStation : false;
       close();

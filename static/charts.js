@@ -28,11 +28,11 @@ function ensureChartFontReady() {
   return chartFontReadyPromise;
 }
 
-function getColors() {
-  const cs = getComputedStyle(document.documentElement);
+function getColors(canvas) {
+  const cs = getComputedStyle(canvas);
   return {
     fg:    cs.getPropertyValue('--b').trim() || '#fff',
-    bg:    cs.getPropertyValue('--w').trim() || '#000',
+    bg:    cs.getPropertyValue('--surface').trim() || '#000',
     hist:  cs.getPropertyValue('--hist').trim() || '#888',
   };
 }
@@ -191,7 +191,7 @@ function drawGrid(canvasId, values, opts) {
 
   const ctx = canvas.getContext('2d');
   ctx.scale(dpr, dpr);
-  const { fg, bg, hist } = getColors();
+  const { fg, bg, hist } = getColors(canvas);
   ctx.fillStyle = bg;
   ctx.fillRect(0, 0, canvasW, cssH);
   ctx.font = chartFont(8);

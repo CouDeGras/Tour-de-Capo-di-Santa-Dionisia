@@ -10,7 +10,7 @@
     <div class="col-left">
 
 
-      <div class="card">
+      <div class="card solar-card">
         <div class="card-label">{{ t.card_sun_path }}</div>
         <div id="solar-summary" class="solar-summary" aria-live="polite">
           <div class="solar-duration"><span>{{ t.solar_day_length }}</span> <strong id="solar-duration">—</strong></div>
@@ -51,7 +51,7 @@
               </g>
               <g id="solar-clock-sun" visibility="hidden" pointer-events="none">
                 <g id="solar-clock-sun-symbol">
-                  <circle class="solar-clock-ring" fill="var(--w)" stroke="currentColor" vector-effect="non-scaling-stroke" />
+                  <circle class="solar-clock-ring" fill="var(--surface)" stroke="currentColor" vector-effect="non-scaling-stroke" />
                   <circle class="solar-clock-dot" fill="currentColor" />
                   <path class="solar-clock-cross" stroke="currentColor" vector-effect="non-scaling-stroke" />
                 </g>
@@ -77,13 +77,13 @@
 
 
       <div class="grid g-2">
-        <div class="card">
+        <div class="card time-card">
           <div class="card-label">{{ t.card_local_time }}</div>
           <div id="local-time" class="reading-countdown">—</div>
           <div id="local-date" class="card-subtext">—</div>
         </div>
 
-        <div class="card">
+        <div class="card location-card">
           <div class="loc-header">
             <div class="card-label">{{ t.card_location }}</div>
             <a id="loc-attribution" class="loc-attribution hidden" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors</a>
@@ -102,22 +102,22 @@
 
       <!-- All four raw airport metrics, one row, same large size. -->
       <div class="grid g-4">
-        <div class="card metric-card metric-card-lg">
+        <div class="card metric-card metric-card-lg temperature-card">
           <div class="card-label">{{ t.metric_temp }}</div>
           <div id="m-temp" class="metric-value">—</div>
           <div id="m-temp-range" class="metric-sub">—</div>
         </div>
-        <div class="card metric-card metric-card-lg">
+        <div class="card metric-card metric-card-lg humidity-card">
           <div class="card-label">{{ t.metric_rh }}</div>
           <div id="m-rh" class="metric-value">—</div>
           <div id="m-rh-sub" class="metric-sub">—</div>
         </div>
-        <div class="card metric-card metric-card-lg">
+        <div class="card metric-card metric-card-lg wind-card">
           <div class="card-label">{{ t.metric_wind }}</div>
           <div id="m-wind" class="metric-value">—</div>
           <div id="m-wind-dir" class="metric-sub">—</div>
         </div>
-        <div class="card metric-card metric-card-lg">
+        <div class="card metric-card metric-card-lg pressure-card">
           <div class="card-label">{{ t.metric_pressure }}</div>
           <div id="m-pressure" class="metric-value">—</div>
           <div class="metric-sub">hPa</div>
